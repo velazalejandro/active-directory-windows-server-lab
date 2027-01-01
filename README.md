@@ -18,7 +18,6 @@ Montar una infraestructura de dominio corporativo en un entorno virtualizado y s
 Máquina 1 – Windows Server 2016: 
 - Active Directory
 - DNS
-- DHCP (opcional)
 - GPO
 
 Máquina 2 - Windows 10: 
@@ -28,20 +27,174 @@ Máquina 2 - Windows 10:
 - Pruebas de soporte
 
 VirtualBox:
-- Red interna o NAT Network
+- Red NAT
 - Direcciones IP estáticas donde corresponda
 
 ## Instalación y pruebas
 1. Instalación y configuración:
 - Instalar Windows Server:
+Comenzamos a realizar la instalación de la máquina Windows Server 2016.
 
-  
+<img width="886" height="534" alt="image" src="https://github.com/user-attachments/assets/f53f8b65-8859-444a-bed7-591d91e399b8" />
+
+<img width="886" height="525" alt="image" src="https://github.com/user-attachments/assets/8556ed00-a539-460d-9894-d46429a5690a" />
+
+Podemos observar que el sistema se ha instalado correctamente, y nos aparece el escritorio gráfico y el panel de administrador de servidor.
+
+
 - Configurar IP estática:
 
-  
+Vamos a realizar la configuración de red del servidor mediante los siguientes parámetros:
+
+<img width="886" height="699" alt="image" src="https://github.com/user-attachments/assets/76379cd9-2399-4983-b220-f403fada9265" />
+
+Configuración – Ethernet – Cambiar opciones del adaptador
+
+<img width="886" height="439" alt="image" src="https://github.com/user-attachments/assets/ee4591e8-7f59-44b5-9214-a3a088c38198" />
+
+Ethernet – Botón derecho Propiedades
+
+<img width="564" height="736" alt="image" src="https://github.com/user-attachments/assets/612dd2b4-3387-448a-a850-e4abde295a8e" />
+
+Protocolo IPv4 – Propiedades
+
+<img width="619" height="708" alt="image" src="https://github.com/user-attachments/assets/95719f9a-874c-4c6b-9d7b-730290c522d4" />
+
+Rellenamos los siguientes parámetros para la configuración de red estática:
+IP: 10.0.0.2
+Máscara de red: 255.0.0.0
+Puerta de enlace: 10.0.0.1
+DNS: 8.8.8.8 y 8.8.4.4
+
+Una vez realizada la configuración, vamos a crear una Red NAT en VirtualBox para la máquina servidor.
+
+Menú VirtualBox – Archivo – Herramientas – Red – Redes NAT – Crear
+
+<img width="886" height="219" alt="image" src="https://github.com/user-attachments/assets/7a4d5c4f-78ec-429e-aa88-a86f4c0d424f" />
+
+Nombre: AD-LAB
+
+Prefijo IPv4: 10.0.0.0/24
+
+Aplicamos los cambios y se ha creado la Red NAT correctamente.
+
+Vamos a la Configuración de Red de la máquina servidor: Red – Adaptador 1 – Conectado a: Red NAT, Nombre - AD-LAB. Aceptamos los cambios.
+
+<img width="886" height="517" alt="image" src="https://github.com/user-attachments/assets/4b611fc2-b135-463f-b050-3b8263885a7c" />
+
+Lo siguiente que haremos es comprobar la conectividad de red mediante la consola de comandos y con la orden ping comprobamos que hay conectividad a internet con la puerta de enlace y el DNS.
+
+<img width="886" height="469" alt="image" src="https://github.com/user-attachments/assets/d3f7ef32-b789-4008-afb7-7bb5dbb58cbb" />
+
+El ping funciona correctamente.
+
+
+
 - Instalar Active Directory Domain Services:
 
-  
+Comenzaremos con la instalación del servicio de Active Directory.
+
+<img width="886" height="563" alt="image" src="https://github.com/user-attachments/assets/3ea7e21e-9084-4682-9b4f-aafceb8ebdbd" />
+
+Administrador del Servidor – Panel – Seleccionamos la opción 2 de Agregar roles y características
+
+<img width="886" height="634" alt="image" src="https://github.com/user-attachments/assets/0ca04d05-d2b7-4984-8465-b4269630cbd1" />
+
+Aparece el asistente de instalación para agregar roles y características.
+
+<img width="886" height="623" alt="image" src="https://github.com/user-attachments/assets/fa4984a9-f106-45d1-873b-b66320bba798" />
+
+Tipo de instalación – Seleccionamos la instalación basada en características o roles.
+
+<img width="886" height="634" alt="image" src="https://github.com/user-attachments/assets/cc3248d7-3643-40d5-a30a-c7d99e553f5a" />
+
+Seleccionamos el servidor encontrado.
+
+<img width="886" height="634" alt="image" src="https://github.com/user-attachments/assets/ff3d2a70-58b3-4825-a323-cd7e2d6c3d77" />
+
+En roles de servidor seleccionamos 2 casillas: Servicios de dominio de Active Directory y Servidor DNS. Esto servirá para usar controladores de dominio y proporcionar a los usuarios acceso a recursos.
+
+<img width="886" height="630" alt="image" src="https://github.com/user-attachments/assets/36341d99-efe5-4960-b4b0-095c85521124" />
+
+En Características dejamos lo que está seleccionado por defecto.
+
+<img width="886" height="632" alt="image" src="https://github.com/user-attachments/assets/1fdba53b-7a7e-438c-b90d-583d022637f9" />
+
+Instalamos los servicios de dominio de Active Directory.
+
+<img width="886" height="641" alt="image" src="https://github.com/user-attachments/assets/ce21cefd-a070-427c-a574-5a067e1c13f0" />
+
+Instalamos el servidor DNS.
+
+<img width="886" height="633" alt="image" src="https://github.com/user-attachments/assets/e81db209-b979-4fd0-8ded-35ee270cb70b" />
+
+Confirmación de instalación y seleccionamos Instalar.
+
+<img width="886" height="629" alt="image" src="https://github.com/user-attachments/assets/fdf67add-0061-4d0c-b5d5-35264777cbde" />
+
+<img width="886" height="637" alt="image" src="https://github.com/user-attachments/assets/abfc2139-0856-4e73-beda-3de969e5279e" />
+
+Instalación correcta. Lo siguiente será promover el servidor a controlador de dominio.
+
+
 - Promocionar el servidor a controlador de dominio:
 
+Una vez instalados los roles anteriores, vamos a promocionar el servidor a controlador de dominio mediante el asistente de configuración.
+
+<img width="886" height="654" alt="image" src="https://github.com/user-attachments/assets/d497f444-fe49-43f7-b6b4-d037804bd945" />
+
+<img width="886" height="667" alt="image" src="https://github.com/user-attachments/assets/91195606-6872-4c45-b4bb-1f8d6bfb7a12" />
+
+Seleccionamos la tercera opción: Agregar un nuevo bosque, que nos creará la infraestructura de Active Directory totalmente nueva.
+Nombre de dominio: empresa.local
+
+<img width="886" height="655" alt="image" src="https://github.com/user-attachments/assets/677b0cb6-1019-4d95-a49a-12a873f906e3" />
+
+Opciones del controlador de dominio – Nivel funcional el sistema Windows Server 2016 que contendrá el DNS y catálogo global. Escribimos una contraseña.
+
+<img width="886" height="650" alt="image" src="https://github.com/user-attachments/assets/43dae168-04af-4312-ae9c-b8f138505e8d" />
+
+Nombre de dominio NetBIOS: EMPRESA
+
+<img width="886" height="651" alt="image" src="https://github.com/user-attachments/assets/e5dbafdc-c294-4d62-9dd3-ad15f6b3ebc4" />
+
+Rutas de la base de datos de Active Directory
+
+<img width="886" height="655" alt="image" src="https://github.com/user-attachments/assets/26d930ee-2edb-4d23-989e-9738eda944d2" />
+
+Se validan los requisitos previos para la promoción a controlador de dominio.
+
+<img width="886" height="657" alt="image" src="https://github.com/user-attachments/assets/216c3ed5-cf40-4ada-8911-2eb312cf924b" />
+
+Seleccionamos Instalar y el sistema reiniciará cuando finalice la promoción.
+
+<img width="886" height="570" alt="image" src="https://github.com/user-attachments/assets/8c9099b6-73a9-46ef-9e3a-e67a9e7a690c" />
+
+Iniciamos sesión mediante lo siguiente:
+Usuario: EMPRESA\Alejandro
+Contraseña: xxxx
+La promoción de controlador de dominio ha resultado exitosa.
+
+<img width="572" height="227" alt="image" src="https://github.com/user-attachments/assets/6da05a7b-2579-4948-bf95-cc40a2a694a7" />
+
+<img width="886" height="689" alt="image" src="https://github.com/user-attachments/assets/6fca3ada-49ef-43e9-a300-1ac46f63ae22" />
+
+Vamos a iniciar sesión con Administrador.
+Usuario: EMPRESA\Administrador
+Contraseña: xxxx
+
+<img width="886" height="574" alt="image" src="https://github.com/user-attachments/assets/13f1dfd2-6035-4a73-9c71-7f034af0baa5" />
+
+<img width="886" height="575" alt="image" src="https://github.com/user-attachments/assets/1c3b4844-ed5d-4f9a-861d-5bbe719c29f8" />
+
+Funcionamiento correcto.
+
+
+2. Gestión de usuarios
+- Crear usuarios:
   
+- Crear grupos de seguridad:
+
+- Restablecer contraseñas:
+
+- Deshabilitar y eliminar cuentas:
