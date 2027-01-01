@@ -11,4 +11,10 @@ Montar una infraestructura de dominio corporativo en un entorno virtualizado y s
 - Active Directory
 - PowerShell
 
+## Arquitectura
+
+
 ## Infraestructura
+
+
+## Instalación y pruebas
