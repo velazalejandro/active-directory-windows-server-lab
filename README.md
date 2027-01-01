@@ -32,3 +32,16 @@ VirtualBox:
 - Direcciones IP estáticas donde corresponda
 
 ## Instalación y pruebas
+1. Instalación y configuración:
+- Instalar Windows Server:
+
+  
+- Configurar IP estática:
+
+  
+- Instalar Active Directory Domain Services:
+
+  
+- Promocionar el servidor a controlador de dominio:
+
+  
