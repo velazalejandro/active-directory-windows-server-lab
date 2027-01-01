@@ -14,7 +14,17 @@ Montar una infraestructura de dominio corporativo en un entorno virtualizado y s
 ## Arquitectura
 
 
-## Infraestructura
+## Infraestructura del laboratorio
+Máquina 1 – Windows Server 2016: - Active Directory
+- DNS
+- DHCP (opcional)
+- GPO
 
+Máquina 2 - Windows 10: - Unión al dominio
+- Inicio de sesión corporativo
+- Aplicación de políticas
+- Pruebas de soporte
+
+VirtualBox
 
 ## Instalación y pruebas
