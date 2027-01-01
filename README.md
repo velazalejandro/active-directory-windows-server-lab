@@ -31,7 +31,7 @@ VirtualBox:
 - Direcciones IP estáticas donde corresponda
 
 ## Instalación y pruebas
-1. Instalación y configuración:
+### 1. Instalación y configuración:
 - Instalar Windows Server:
 Comenzamos a realizar la instalación de la máquina Windows Server 2016.
 
@@ -171,8 +171,11 @@ Seleccionamos Instalar y el sistema reiniciará cuando finalice la promoción.
 <img width="886" height="570" alt="image" src="https://github.com/user-attachments/assets/8c9099b6-73a9-46ef-9e3a-e67a9e7a690c" />
 
 Iniciamos sesión mediante lo siguiente:
+
 Usuario: EMPRESA\Alejandro
+
 Contraseña: xxxx
+
 La promoción de controlador de dominio ha resultado exitosa.
 
 <img width="572" height="227" alt="image" src="https://github.com/user-attachments/assets/6da05a7b-2579-4948-bf95-cc40a2a694a7" />
@@ -180,7 +183,9 @@ La promoción de controlador de dominio ha resultado exitosa.
 <img width="886" height="689" alt="image" src="https://github.com/user-attachments/assets/6fca3ada-49ef-43e9-a300-1ac46f63ae22" />
 
 Vamos a iniciar sesión con Administrador.
+
 Usuario: EMPRESA\Administrador
+
 Contraseña: xxxx
 
 <img width="886" height="574" alt="image" src="https://github.com/user-attachments/assets/13f1dfd2-6035-4a73-9c71-7f034af0baa5" />
@@ -190,7 +195,7 @@ Contraseña: xxxx
 Funcionamiento correcto.
 
 
-2. Gestión de usuarios
+### 2. Gestión de usuarios
 - Crear usuarios:
   
 - Crear grupos de seguridad:
