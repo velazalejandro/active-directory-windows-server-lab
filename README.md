@@ -400,3 +400,12 @@ Move-ADObject -Identity (Get-ADUser It).DistinguishedName -TargetPath "OU=It,DC=
 Abrimos la unidad organizativa y vemos que el usuario It se ha movido correctamente.
 
 - Delegar permisos administrativos:
+Vamos a practicar cómo permitir que un usuario administre determinadas tareas sin convertirlo en administrador del dominio.
+
+<img width="886" height="683" alt="image" src="https://github.com/user-attachments/assets/731d47e3-be04-4432-81c7-48a3e00eac07" />
+
+Hacemos clic derecho en la OU Administracion – Delegar control
+
+<img width="490" height="394" alt="image" src="https://github.com/user-attachments/assets/78791e69-fa73-4f2d-9711-ad66f849908f" />
+
+Nos aparece un asistente para delegación de control.
