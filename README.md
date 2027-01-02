@@ -388,3 +388,15 @@ Seleccionamos la unidad organizativa Administracion y aceptar.
 <img width="886" height="215" alt="image" src="https://github.com/user-attachments/assets/4cf172ee-eba0-4c93-ba01-d0af1040c31b" />
 
 Abrimos la unidad organizativa y vemos que el usuario Administracion se ha movido correctamente.
+
+Por último vamos a mover el usuario It con PowerShell:
+
+Move-ADObject -Identity (Get-ADUser It).DistinguishedName -TargetPath "OU=It,DC=empresa,DC=local"
+
+<img width="886" height="74" alt="image" src="https://github.com/user-attachments/assets/b45cc4b4-bae6-4ea6-9b43-d18204abb547" />
+
+<img width="886" height="302" alt="image" src="https://github.com/user-attachments/assets/486c7b73-b392-4a08-a371-d9e347c82f8d" />
+
+Abrimos la unidad organizativa y vemos que el usuario It se ha movido correctamente.
+
+- Delegar permisos administrativos:
