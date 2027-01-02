@@ -264,6 +264,30 @@ El siguiente grupo lo vamos a crear en PowerShell mediante el cmdlet New-ADGroup
 
 Aparece el grupo GG_It creado correctamente.
 
-- Restablecer contraseñas:
+
+- Restablecer contraseñas de usuarios:
+Primero vamos a restablecer la contraseña del usuario Administracion de forma gráfica:
+
+<img width="523" height="536" alt="image" src="https://github.com/user-attachments/assets/4b2ec85d-a9fe-4193-8fc6-e21c03e662b8" />
+
+Botón derecho sobre el usuario Administracion – Restablecer contraseña
+
+<img width="608" height="408" alt="image" src="https://github.com/user-attachments/assets/1ed266d1-c097-4f11-85a8-8041ba382be8" />
+
+Introducimos una contraseña nueva y aceptar cambios.
+
+<img width="580" height="245" alt="image" src="https://github.com/user-attachments/assets/87f3aea6-1425-4fee-b655-7df2bb786c4a" />
+
+Por último vamos a restablecer la contraseña del usuario It en PowerShell:
+
+$newPassword = Read-Host "Introduce la nueva contraseña" -AsSecureString
+
+Set-ADAccountPassword -Identity it -Reset -NewPassword $newPassword
+
+<img width="886" height="158" alt="image" src="https://github.com/user-attachments/assets/f9666c83-c6d3-463d-b76a-36313ee1ef02" />
+
+Se ha restablecido la contraseña correctamente.
+
+
 
 - Deshabilitar y eliminar cuentas:
