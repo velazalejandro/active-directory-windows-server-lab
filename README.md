@@ -197,8 +197,67 @@ Funcionamiento correcto.
 
 ### 2. Gestión de usuarios
 - Crear usuarios:
-  
+Para acceder al menú y poder gestionar usuarios, nos situamos en AD DS – Nombre del servidor – Botón derecho y seleccionamos la opción de Usuarios y equipos de Active Directory.
+
+<img width="886" height="573" alt="image" src="https://github.com/user-attachments/assets/0857f95c-a7bf-4054-bee3-dac225282609" />
+
+<img width="886" height="568" alt="image" src="https://github.com/user-attachments/assets/946625ea-ffc3-44f8-b8cd-ac8832269c57" />
+
+Aparece el menú de Usuarios y equipos de Active Directory con varios elementos: el dominio empresa.local, grupos de seguridad global y local, usuarios existentes…
+
+Vamos a crear usuarios de dos maneras: Una mediante modo gráfico y otra mediante la consola PowerShell por comandos.
+
+<img width="886" height="572" alt="image" src="https://github.com/user-attachments/assets/d9b95861-e75c-4287-ae9a-dd7726ad0c02" />
+
+Creación de usuario en modo gráfico: Users – Botón derecho – Nuevo – Usuario
+
+<img width="680" height="581" alt="image" src="https://github.com/user-attachments/assets/8525768c-41de-4a7a-9f42-891a557734ab" />
+
+Nombre del usuario: Administracion
+
+<img width="683" height="591" alt="image" src="https://github.com/user-attachments/assets/1397c3e2-051a-4ad2-9746-774c63bbd9fa" />
+
+Le creamos la contraseña y siguiente.
+
+<img width="684" height="583" alt="image" src="https://github.com/user-attachments/assets/02aa16de-1690-41c8-ac53-1d39ccd8ecc5" />
+
+<img width="886" height="356" alt="image" src="https://github.com/user-attachments/assets/9cf3d4dd-4365-4ad1-ae3c-1c60dc5bdc10" />
+
+El usuario Administracion se ha creado correctamente.
+
+Ahora vamos a crear otro usuario nuevo mediante PowerShell.
+
+Creación de usuario con PowerShell:
+Abrimos la consola de PowerShell.
+
+<img width="886" height="167" alt="image" src="https://github.com/user-attachments/assets/015606f9-6850-4c62-8a6b-05b92381a8f9" />
+
+Mediante la orden New-ADUser hemos creado el usuario It.
+
+<img width="886" height="797" alt="image" src="https://github.com/user-attachments/assets/49d8205f-20f0-435b-8c94-a28afa601104" />
+
+En el menú gráfico podemos observar que aparece el usuario It correctamente.
+
+
 - Crear grupos de seguridad:
+Vamos a crear 2 grupos de seguridad llamados GG_Administracion y GG_It.
+
+En modo gráfico: 
+
+<img width="886" height="594" alt="image" src="https://github.com/user-attachments/assets/970be7d0-02af-4576-9ba8-c465ba2dc51a" />
+
+Dentro de Users – Botón derecho – Grupo
+
+<img width="686" height="592" alt="image" src="https://github.com/user-attachments/assets/b13fccaf-4e99-4b23-b8bf-0c85cc76419a" />
+
+Nombre del grupo: GG_Administracion con ámbito global y tipo Seguridad.
+
+<img width="886" height="879" alt="image" src="https://github.com/user-attachments/assets/5a61d1c1-ffda-45cb-99a4-f1f1592f807e" />
+
+Aparece el grupo creado correctamente.
+
+El siguiente grupo lo vamos a crear en PowerShell.
+
 
 - Restablecer contraseñas:
 
