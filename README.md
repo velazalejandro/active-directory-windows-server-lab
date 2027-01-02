@@ -366,3 +366,12 @@ New-ADOrganizationalUnit -Name "It" -Path "DC=empresa,DC=local"
 
 Aparecen ambas unidades organizativas correctamente.
 
+
+
+- Organizar usuarios y equipos:
+Hemos vuelto a crear nuevamente los 2 usuarios anteriores: Administracion e It.
+
+<img width="886" height="575" alt="image" src="https://github.com/user-attachments/assets/dc6064a6-07d0-4afa-9c66-8257c20b7c70" />
+
+Lo siguiente es mover los 2 usuarios a cada unidad organizativa.
+
