@@ -256,8 +256,13 @@ Nombre del grupo: GG_Administracion con ámbito global y tipo Seguridad.
 
 Aparece el grupo creado correctamente.
 
-El siguiente grupo lo vamos a crear en PowerShell.
+El siguiente grupo lo vamos a crear en PowerShell mediante el cmdlet New-ADGroup:
 
+<img width="886" height="49" alt="image" src="https://github.com/user-attachments/assets/a6af1a36-f529-4f95-8ab8-2dcd58a78b93" />
+
+<img width="886" height="567" alt="image" src="https://github.com/user-attachments/assets/9e1111f6-e6e7-4bf2-9000-28f162863a17" />
+
+Aparece el grupo GG_It creado correctamente.
 
 - Restablecer contraseñas:
 
