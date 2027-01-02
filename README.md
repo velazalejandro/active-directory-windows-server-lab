@@ -339,3 +339,30 @@ Podemos ver en Users que tampoco aparece la cuenta, con lo cual se ha eliminado 
 
 
 ### 3. Unidades organizativas
+- Crear OU de Administración e IT:
+Vamos a crear 2 unidades organizativas. Una mediante mediante modo gráfico y otra mediante PowerShell.
+
+Primero creamos la OU de Administracion en modo gráfico:
+
+<img width="886" height="641" alt="image" src="https://github.com/user-attachments/assets/f0af787d-d21b-465c-9fc5-c5b5cb75a591" />
+
+Dentro del dominio empresa.local – Botón derecho – Nuevo – Unidad organizativa
+
+<img width="680" height="586" alt="image" src="https://github.com/user-attachments/assets/75c4f764-ef47-402a-a3af-b09d481efa5b" />
+
+Nombre: Administración y aceptar.
+
+<img width="886" height="281" alt="image" src="https://github.com/user-attachments/assets/26e6bc53-1776-4927-a892-9c26f9006494" />
+
+Aparece la unidad organizativa creada correctamente.
+
+Ahora creamos la unidad organizativa It en PowerShell:
+
+New-ADOrganizationalUnit -Name "It" -Path "DC=empresa,DC=local"
+
+<img width="886" height="104" alt="image" src="https://github.com/user-attachments/assets/d922cf09-5ef7-43de-95c0-e140e9046508" />
+
+<img width="886" height="279" alt="image" src="https://github.com/user-attachments/assets/e85c1672-cff5-4679-827c-bdd08a1553ed" />
+
+Aparecen ambas unidades organizativas correctamente.
+
