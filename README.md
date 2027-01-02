@@ -291,3 +291,51 @@ Se ha restablecido la contraseña correctamente.
 
 
 - Deshabilitar y eliminar cuentas:
+Primero vamos a deshabilitar la cuenta Administracion:
+
+<img width="555" height="523" alt="image" src="https://github.com/user-attachments/assets/08447f98-5892-4477-822d-c3335b0c6bd3" />
+
+Botón derecho en Administracion – Clic en deshabilitar cuenta
+
+<img width="550" height="263" alt="image" src="https://github.com/user-attachments/assets/5edac76c-8236-4613-a36f-498fbafe3566" />
+
+Cuenta Administracion deshabilitada correctamente.
+
+Ahora vamos a deshabilitar la cuenta It con PowerShell:
+
+Disable-ADAccount -Identity It
+
+<img width="683" height="106" alt="image" src="https://github.com/user-attachments/assets/3d391b65-fa6d-4576-b51c-396338bd63f8" />
+
+Se ha deshabilitado correctamente.
+
+Una vez hemos deshabilitado las cuentas, vamos a eliminar ambas cuentas.
+
+Eliminamos la cuenta administración de forma gráfica:
+
+<img width="572" height="550" alt="image" src="https://github.com/user-attachments/assets/5e60a331-2d5a-46a1-bd48-830c68c9f9bc" />
+
+Botón derecho Administracion – Clic en Eliminar
+
+<img width="645" height="252" alt="image" src="https://github.com/user-attachments/assets/29b5e467-127f-4bc7-a114-31e30884481e" />
+
+Seleccionamos Sí para poder eliminar la cuenta.
+
+<img width="886" height="591" alt="image" src="https://github.com/user-attachments/assets/d491d065-8a17-4e92-b04d-233b9d086964" />
+
+Dentro de Users podemos ver que ya no aparece la cuenta.
+
+Por último vamos a eliminar la cuenta It con PowerShell:
+
+Remove-ADUser -Identity it
+
+<img width="886" height="154" alt="image" src="https://github.com/user-attachments/assets/07e52b13-1a1a-494e-a130-7a5eb86ce2a8" />
+
+Podemos ver que PowerShell nos pide confirmación para poder eliminar la cuenta. Seleccionamos Sí.
+
+<img width="886" height="590" alt="image" src="https://github.com/user-attachments/assets/29d8e3fe-7367-4b07-a81e-17cb2d1512eb" />
+
+Podemos ver en Users que tampoco aparece la cuenta, con lo cual se ha eliminado correctamente.
+
+
+### 3. Unidades organizativas
