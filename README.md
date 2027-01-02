@@ -375,3 +375,16 @@ Hemos vuelto a crear nuevamente los 2 usuarios anteriores: Administracion e It.
 
 Lo siguiente es mover los 2 usuarios a cada unidad organizativa.
 
+Primero vamos a mover al usuario Administracion a la unidad organizativa Administracion mediante modo gráfico.
+
+<img width="886" height="579" alt="image" src="https://github.com/user-attachments/assets/5c0fd0bb-ac49-4b14-aa10-9b013bfd667d" />
+
+Administracion Boton derecho – Clic en Mover
+
+<img width="486" height="520" alt="image" src="https://github.com/user-attachments/assets/cc3af5ac-02a2-40a7-af2c-12ff347380b8" />
+
+Seleccionamos la unidad organizativa Administracion y aceptar.
+
+<img width="886" height="215" alt="image" src="https://github.com/user-attachments/assets/4cf172ee-eba0-4c93-ba01-d0af1040c31b" />
+
+Abrimos la unidad organizativa y vemos que el usuario Administracion se ha movido correctamente.
